@@ -1,0 +1,29 @@
+name: SabClip
+options:
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    PRODUCT_BUNDLE_IDENTIFIER: app.sabclip.mobile
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+targets:
+  SabClip:
+    type: application
+    platform: iOS
+    sources: [SabClip]
+    info:
+      path: SabClip/Info.plist
+      properties:
+        CFBundleDisplayName: SabClip
+        NSPhotoLibraryAddUsageDescription: Salvar seus clipes na galeria do iPhone.
+        NSFaceIDUsageDescription: Proteger o acesso ao SabClip.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: '1,2'

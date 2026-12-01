@@ -1,0 +1,31 @@
+name: Gerar SabClip IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar projeto Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar para iPhone
+        run: |
+          xcodebuild -project SabClip.xcodeproj -scheme SabClip -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Empacotar IPA sem assinatura
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/SabClip.app Payload/
+          test -f Payload/SabClip.app/SabClip
+          zip -qry SabClip.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SabClip-iOS
+          path: SabClip.ipa
+          retention-days: 7
